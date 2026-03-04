@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>출결 등록</title>
+</head>
+<body>
+
+	<h1>출결 등록</h1>
+	
+	<form method="post" action="/trainee/save">
+	<table>
+		<thead>
+			<tr>
+				<th>번호</th>
+				<th>이름</th>
+				<th>출결상태</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="row : ${list}">
+				<td> 
+					<span th:text="${row.traineeId}"></span>
+					<input type="hidden" name="traineeId" th:value="${row.traineeId}"></input>
+				</td>
+				<td th:text="${row.name}"></td>
+				<td>
+					<select name="status">
+						<option value="" disabled selected hidden>출결을 선택해주세요.</option>
+						<option value="ATTEND">출석</option>
+						<option value="LATE">지각</option>
+						<option value="ABSENT">결석</option>
+					</select>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+		<button>저장</button>
+	</form>
+	
+	<a href="/attendance/today"> 오늘 출결 현황 보기 </a>
+	
+	
+</body>
+</html>

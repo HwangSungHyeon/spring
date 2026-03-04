@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<h1>오늘 출결 목록</h1>
+	
+	<!-- 데이터가 없을 때 메시지 출력 -->
+	<div th:if="${emptyMsg != null}">
+    	<p th:text="${emptyMsg}"></p>
+	</div>
+	
+	<table border=1>
+		<thead>
+			<tr>
+				<th>훈련생이름</th> <th>출결상태</th>
+			</tr>
+		</thead>
+		
+		<tbody>
+			<tr th:each="row : ${list}">
+				<td th:text="${row.name}">이름</td>
+				<td th:text="${row.status}">출석</td>
+			</tr>
+		</tbody>
+	</table>
+	
+	<!-- 상태별 인원수 통계 출력 -->
+	<div th:if="${emptyMsg == null}">
+    	<h3>출결 통계</h3>
+    	<p>출석(ATTEND): <span th:text="${statsMap?.get('ATTEND') ?: 0}">0</span>명</p>
+    	<p>지각(LATE): <span th:text="${statsMap?.get('LATE') ?: 0}">0</span>명</p>
+    	<p>결석(ABSENT): <span th:text="${statsMap?.get('ABSENT') ?: 0}">0</span>명</p>
+	</div>
+	
+	<a href="/trainee"> 출결 등록하러 가기 </a>
+
+</body>
+</html>

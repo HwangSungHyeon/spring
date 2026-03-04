@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>boardDetails.html</title>
+</head>
+<body>
+
+	<h2>게시글 상세보기</h2>
+	<table border="1">
+		<tr>
+			<th>제목</th>
+			<td th:text="${board.title}"></td>
+		</tr>
+		<tr>
+			<th>내용</th>
+			<td th:text="${board.detail}"></td>
+		</tr>
+		<tr>
+			<th>작성자</th>
+			<td th:text="${board.author}"></td>
+		</tr>
+		<tr>
+			<th>작성일</th>
+			<td th:text="${board.createdAt}"></td>
+		</tr>
+
+	</table>
+	
+	<a href="/board/list">목록으로 돌아가기</a>
+
+</body>
+</html>

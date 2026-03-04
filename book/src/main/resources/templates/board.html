@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<h1>나는 board이다.</h1>
+	
+	<table>
+		<tr>
+			<th>번호</th> <th>제목</th> <th>작성자</th> <th>작성일</th>
+		</tr>
+		
+		<tr th:each="row : ${list}">
+			<td th:text="${row.id}"></td>
+			<td th:text="${row.title}"></td>
+			<td th:text="${row.writer}"></td>
+			<td th:text="${row.created_at}"></td>
+		</tr>
+	
+	</table>
+
+</body>
+</html>

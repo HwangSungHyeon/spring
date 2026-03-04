@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<h1>여기는 Users</h1>
+	
+	<table>
+	
+		<tr>
+			<th>번호</th> <th>유저아이디</th> <th>비밀번호</th> <th>주소</th> <th>전화번호</th> <th>작성일</th>
+		</tr>
+		
+		<tr th:each="d : ${data}">
+			<td th:text="${d.id}"></td>
+			<td th:text="${d.userId}"></td>
+			<td th:text="${d.password}"></td>
+			<td th:text="${d.address}"></td>
+			<td th:text="${d.tel}"></td>
+			<td th:text="${d.createdAt}"></td>
+		</tr>
+	
+	</table>
+	
+</body>
+</html>

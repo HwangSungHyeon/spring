@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="com.member.mapper.TraineeMapper">
+  
+  	<select id="selectAllTrainees" resultType="com.member.DTO.TraineeDTO">
+  		select * from trainee
+  	</select>
+  	
+  	<insert id="insertAttendanceList" parameterType="java.util.List">
+  		insert into attendance2(trainee_id, status, att_date)
+  		values
+  		<foreach collection="list" item="item" separator=",">
+        	(#{item.traineeId}, #{item.status}, CURDATE())
+    	</foreach>
+    	on duplicate key update status = values(status)
+  	</insert>
+  	
+  	<select id="selectTodayAttendance" resultType="com.member.DTO.AttendanceDTO">
+  		select t.name, a.status
+  		from trainee t
+  		JOIN attendance2 a ON t.trainee_id = a.trainee_id
+  		WHERE a.att_date = CURDATE()
+  	</select>
+  	
+  	<select id="selectAttendanceStats" resultType="map">
+  		select status, COUNT(*) as count
+  		from attendance2
+  		WHERE att_date = CURDATE()
+  		GROUP By status
+  	</select>
+  	
+  
+  </mapper>

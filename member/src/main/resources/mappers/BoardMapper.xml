@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="com.member.mapper.BoardMapper">
+  	
+  	<insert id="insertBoard" parameterType="com.member.DTO.BoardDTO">
+  		insert into board2(title, author, detail)
+  		values(#{title}, #{author}, #{detail})
+  	</insert>
+  
+  	<select id="selectAllBoards" resultType="com.member.DTO.BoardDTO">
+  		select * from board2
+  	</select>
+  	
+  	<select id="selectBoardById" resultType="com.member.DTO.BoardDTO">
+  		select * from board2 where id = #{id}
+  	</select>
+  	
+  </mapper>

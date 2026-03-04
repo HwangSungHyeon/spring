@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>board.html</title>
+</head>
+<body>
+
+	<h2>게시글 등록</h2>
+
+	<form method="get" action="/board/add">
+		<input type="text" name="title" placeholder="제목"> <br>
+		<input type="text" name="author" placeholder="작성자"> <br>
+		<input type="text" name="detail" placeholder="내용"> <br>
+		<button>등록</button>
+	</form>
+	
+	<a href="/board/list"> 게시판 목록 </a>
+	
+<script th:inline="javascript">
+/*<![CDATA[*/
+
+// 1. 타임리프 주석 문법을 사용하면 에디터 에러가 사라집니다.
+// 서버 실행 시 /*[[${msg}]]*/ 부분이 "등록이 완료되었습니다."로 치환됩니다.
+var message = /*[[${msg}]]*/ null; 
+
+// 2. 메시지가 존재할 때만 알림창 실행
+if (message !== null) {
+    alert(message);
+}
+
+/*]]>*/
+</script>
+</body>
+</html>

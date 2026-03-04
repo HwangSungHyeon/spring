@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>form.html</title>
+</head>
+<body>
+
+	<form method="get" action="/member/add">
+		<input type="text" name="name"> <br>
+		<input type="number" name="age"> <br>
+		<input type="email" name="email"> <br>
+		<button>등록</button>
+	</form>
+	
+	<table>
+		<tr>
+			<th>번호</th> <th>이름</th> <th>나이</th> <th>이메일</th> <th>작성일</th>
+		</tr>
+		
+		<tr th:each="row : ${list}">
+			<td th:text="${row.id}"></td>
+			<td th:text="${row.name}"></td>
+			<td th:text="${row.age}"></td>
+			<td th:text="${row.email}"></td>
+			<td th:text="${row.createdAt}"></td>
+		</tr>
+	</table>
+	
+</body>
+</html>

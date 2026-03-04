@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<header id="header" th:fragment="header">
+	<nav id="nav" class="flex items-center">
+		<div class="logoBox w-1/6">
+			<img th:src="@{/image/경매사이트 logo.png}">
+		</div>
+		<ul class="menuList flex w-4/6 justify-between text-2xl font-bold">
+				<li class="menu py-[10px] px-[20px]">
+					<a th:href="@{/}" class="block w-full hover:bg-blue-600 hover:text-white">HOME</a>
+				</li>
+				<li class="menu py-[10px] px-[20px]"><a href="">경매</a></li>
+				<li class="menu py-[10px] px-[20px]"><a href="">예정</a></li>
+				<li class="menu py-[10px] px-[20px]"><a href="">접수</a></li>
+		</ul>
+		<div class="loginBox w-1/6 flex justify-center
+					text-2xl">
+			<a th:href="@{/signIn}"
+				class="w-4/5 text-center bg-blue-600
+				text-white py-2 rounded-lg"
+			>로그인</a>
+		</div>
+	</nav>
+</header>
+
+</html>
