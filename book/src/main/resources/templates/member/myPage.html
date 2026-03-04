@@ -13,6 +13,16 @@
 		<div th:replace="~{fragments/header :: header}"></div>
 		<main id="main">
 		
+			<h1>회원 정보</h1>
+			<form th:object="${memberDTO}" method="post" th:action="@{/update}">
+				<input type="text" th:field="*{userId}" readonly> <br>
+				
+				<input type="email" th:field="*{email}"> <br>
+				
+				<button>수정하기</button>
+			</form>
+				
+		
 		</main>
 		<div th:replace="~{fragments/footer :: footer}"></div>
 	</div>

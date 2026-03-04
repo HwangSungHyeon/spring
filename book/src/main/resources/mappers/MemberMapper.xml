@@ -5,6 +5,22 @@
   
 <mapper namespace="com.book.Repository.MemberRepository">
 
+	<update id="update" parameterType="com.book.DTO.MemberDTO">
+		update member2 set email = #{email}
+		where user_id = #{userId}
+	</update>
+
+	<select id="findById" parameterType="string" resultType="com.book.DTO.MemberDTO">
+		select * from member2
+		where user_id = #{id}
+	</select>
+
+	<select id="login" parameterType="com.book.DTO.LoginDTO" resultType="com.book.DTO.MemberDTO">
+		select * from member2 
+		where user_id = #{userId}
+		and password = #{password}
+	</select>
+
 	<insert id="save" parameterType="com.book.DTO.MemberDTO">
 		insert into member2(user_id, password, email)
 		values(#{userId}, #{password}, #{email})

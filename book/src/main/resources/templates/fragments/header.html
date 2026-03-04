@@ -14,7 +14,14 @@
 				<li class="menu py-[10px] px-[20px]"><a href="">예정</a></li>
 				<li class="menu py-[10px] px-[20px]"><a href="">접수</a></li>
 		</ul>
-		<div class="loginBox w-1/6 flex justify-center
+		
+		<div th:if="${session.user != null}">
+			<span th:text="${session.user}"></span>님
+			<a th:href="@{/logout}">로그아웃</a>
+			<a th:href="@{/mypage}">마이페이지</a>
+		</div>
+		
+		<div th:unless="${session.user != null}" class="loginBox w-1/6 flex justify-center
 					text-2xl">
 			<a th:href="@{/signIn}"
 				class="w-4/5 text-center bg-blue-600

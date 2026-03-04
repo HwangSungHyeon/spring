@@ -6,6 +6,12 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="stylesheet" th:href="@{/css/default.css}">
+
+<style>
+	.error{
+		color:red;
+	}
+</style>
 </head>
 <body>
 
@@ -16,23 +22,24 @@
 		
 	<!-- 로그인 폼 -->
 			<div class="w-[400px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-				<form method="post" th:action="@{/signIn}">
-					<div>
-						<input type="text" placeholder="아이디">
-						<p class="error"></p>
+				<form th:object="${loginDTO}" method="post" th:action="@{/signIn}">
+					<div class="mb-3">
+						<input th:field="*{userId}" type="text" class="w-full border border-gray-400 text-[25px] py-2 px-3 rounded" placeholder="아이디">
+						
 					</div>
-					<div>
-						<input type="password" placeholder="비밀번호">
-						<p class="error"></p>
+					<div class="mb-3">
+						<input th:field="*{password}" type="password" class="w-full border border-gray-400 text-[25px] py-2 px-3 rounded" placeholder="비밀번호">
+						
 					</div>
+					<p th:if="${errorMsg}" th:text="${errorMsg}" class="error"></p>
 					<div>
-						<button>LOGIN</button>
+						<button class="w-full bg-blue-600 text-white py-[10px] text-[20px] rounded">LOGIN</button>
 					</div>
 				</form>
 				
-				<div>
+				<div class="flex my-3 justify-between">
 					<p><a href="">아이디/비밀번호찾기</a></p>
-					<p><a th:href="@{/signUp}">회원가입</a></p>
+					<p><a th:href="@{/agree}">회원가입</a></p>
 				</div>
 			</div>
 		</main>

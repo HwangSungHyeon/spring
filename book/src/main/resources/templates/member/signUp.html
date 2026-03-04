@@ -12,25 +12,25 @@
 	<div id="wrap" class="w-[1200px] mx-auto">
 		<div th:replace="~{fragments/header :: header}"></div>
 		
-		<main id="main">
+		<main id="main" class="relative h-[70vh]">
 	<!-- 회원가입 양삭 (form) -->
 	
-			<div>
+			<div class="w-[400px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
 				<form th:object="${memberDTO}" method="post" th:action="@{/signUp}">
 					<div>
-						<input type="text" th:field="*{userId}" placeholder="아이디">
+						<input type="text" class="w-full border border-black-400 text-[15px] py-2 px-3 my-1 rounded" th:field="*{userId}" placeholder="아이디">
 						<p class="error"></p>
 					</div>
 					<div>
-						<input type="password" th:field="*{password}" placeholder="비밀번호">
+						<input type="password" class="w-full border border-black-400 text-[15px] py-2 px-3 my-1 rounded" th:field="*{password}" placeholder="비밀번호">
 						<p class="error"></p>
 					</div>
 					<div>
-						<input type="email" th:field="*{email}" placeholder="이메일">
+						<input type="email" class="w-full border border-black-400 text-[15px] py-2 px-3 my-1 rounded" th:field="*{email}" placeholder="이메일">
 						<p class="error"></p>
 					</div>
 					<div>
-						<button>가입</button>
+						<button class="w-full bg-blue-500 text-white text-[17px] py-3 rounded my-3 hover:bg-blue-700 transition cursor-pointer">가입</button>
 					</div>
 				</form>
 			</div>
